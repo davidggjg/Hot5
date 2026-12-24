@@ -36,12 +36,12 @@ jobs:
 
       - name: שמירת העדכון בריפו (רק אם השתנה)
         run: |
-          if git diff --quiet -- cinema5.json; then
+          git add cinema5*.json
+          if git diff --cached --quiet; then
             echo "אין שינוי בלוח — לא עושים commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add cinema5.json
             git commit -m "עדכון לוח Cinema 5"
             git push
           fi
