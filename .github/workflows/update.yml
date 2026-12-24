@@ -1,0 +1,45 @@
+name: עדכון לוח Cinema 5
+
+on:
+  schedule:
+    - cron: "10 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cinema5
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: שליפת הריפו
+        uses: actions/checkout@v4
+
+      - name: התקנת Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: התקנת Playwright + Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: משיכת הלוח
+        run: python scraper.py
+
+      - name: שמירת העדכון בריפו (רק אם השתנה)
+        run: |
+          if git diff --quiet -- cinema5.json; then
+            echo "אין שינוי בלוח — לא עושים commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add cinema5.json
+            git commit -m "עדכון לוח Cinema 5"
+            git push
+          fi
