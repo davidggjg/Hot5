@@ -1,0 +1,227 @@
+<!--
+  לוח שידורים HOT cinema 5 — קטע מוכן להדבקה בכל אתר.
+  ב-WordPress: הוסף בלוק "HTML מותאם אישית" והדבק את כל הקובץ הזה.
+  חשוב: החלף למטה את USER ו-REPO בשם המשתמש והריפו שלך ב-GitHub.
+-->
+<div id="hot-cinema5" dir="rtl" lang="he">
+  <div class="hc5-loading">טוען לוח שידורים…</div>
+</div>
+
+<style>
+  #hot-cinema5 {
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    direction: rtl;
+    text-align: right;
+    box-sizing: border-box;
+  }
+  #hot-cinema5 * { box-sizing: border-box; }
+  #hot-cinema5 .hc5-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  #hot-cinema5 .hc5-head img { height: 44px; width: auto; }
+  #hot-cinema5 .hc5-title { font-size: 20px; font-weight: bold; }
+  #hot-cinema5 .hc5-sub { font-size: 13px; color: #777; }
+  #hot-cinema5 .hc5-now {
+    background: #f4f6fb; border: 1px solid #dbe2f2; border-radius: 10px;
+    padding: 12px; margin-bottom: 10px;
+  }
+  #hot-cinema5 .hc5-label { font-size: 13px; font-weight: bold; color: #3457c9; }
+  #hot-cinema5 .hc5-now-title { font-size: 22px; font-weight: bold; margin: 4px 0; }
+  #hot-cinema5 .hc5-times { font-size: 14px; color: #555; }
+  #hot-cinema5 .hc5-bar {
+    height: 8px; background: #e3e8f5; border-radius: 99px;
+    margin-top: 10px; overflow: hidden;
+  }
+  #hot-cinema5 .hc5-bar-fill {
+    height: 100%; background: #3457c9; border-radius: 99px; width: 0;
+  }
+  #hot-cinema5 .hc5-next { font-size: 15px; margin-bottom: 14px; }
+  #hot-cinema5 h3 { font-size: 16px; margin: 16px 0 8px; }
+  #hot-cinema5 ul { list-style: none; margin: 0; padding: 0; }
+  #hot-cinema5 li {
+    display: flex; gap: 10px; padding: 7px 8px;
+    border-bottom: 1px solid #eee; font-size: 15px;
+  }
+  #hot-cinema5 li .hc5-t { color: #555; white-space: nowrap; direction: ltr; }
+  #hot-cinema5 li.hc5-current {
+    background: #fff6d8; font-weight: bold; border-radius: 6px;
+  }
+  #hot-cinema5 .hc5-error { color: #a33; font-size: 15px; }
+  #hot-cinema5 .hc5-loading { color: #777; font-size: 15px; }
+</style>
+
+<script>
+(function () {
+  // ⬇⬇⬇ החלף כאן: USER = שם המשתמש שלך ב-GitHub, REPO = שם הריפו ⬇⬇⬇
+  var DATA_URL = "https://raw.githubusercontent.com/davidggjg/Hot5/main/cinema5.json";
+  // ⬆⬆⬆ עד כאן ⬆⬆⬆
+
+  var root = document.getElementById("hot-cinema5");
+  var data = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // "עכשיו" לפי שעון ישראל, גם אם המבקר נמצא בחו"ל
+  function nowInIsrael() {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jerusalem",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    var p = {};
+    parts.forEach(function (x) { p[x.type] = x.value; });
+    return {
+      date: p.year + "-" + p.month + "-" + p.day,
+      minutes: parseInt(p.hour, 10) * 60 + parseInt(p.minute, 10)
+    };
+  }
+
+  function dayOrdinal(dateStr) {
+    var a = dateStr.split("-");
+    return Date.UTC(+a[0], +a[1] - 1, +a[2]) / 86400000;
+  }
+
+  function toMinutes(hhmm) {
+    var a = String(hhmm).split(":");
+    return parseInt(a[0], 10) * 60 + parseInt(a[1], 10);
+  }
+
+  // רשימה שטוחה של כל התוכניות עם זמן מוחלט (בדקות), כולל מעבר חצות
+  function flatten(days) {
+    var flat = [];
+    (days || []).forEach(function (day) {
+      (day.programmes || []).forEach(function (prog) {
+        var startAbs = dayOrdinal(day.date) * 1440 + toMinutes(prog.start);
+        var endAbs = null;
+        if (prog.end) {
+          endAbs = dayOrdinal(day.date) * 1440 + toMinutes(prog.end);
+          if (endAbs <= startAbs) endAbs += 1440; // מסתיים אחרי חצות
+        }
+        flat.push({
+          date: day.date, start: prog.start, end: prog.end,
+          title: prog.title, startAbs: startAbs, endAbs: endAbs
+        });
+      });
+    });
+    flat.sort(function (a, b) { return a.startAbs - b.startAbs; });
+    for (var i = 0; i < flat.length; i++) {
+      if (flat[i].endAbs == null) {
+        flat[i].endAbs = (i + 1 < flat.length)
+          ? flat[i + 1].startAbs
+          : flat[i].startAbs + 120;
+      }
+    }
+    return flat;
+  }
+
+  function dateLabel(dateStr, todayStr) {
+    var tomorrow = new Date(dayOrdinal(todayStr) * 86400000 + 86400000);
+    var tomorrowStr = tomorrow.toISOString().slice(0, 10);
+    var nice = new Intl.DateTimeFormat("he-IL", {
+      timeZone: "Asia/Jerusalem", weekday: "long",
+      day: "numeric", month: "numeric"
+    }).format(new Date(dateStr + "T12:00:00+02:00"));
+    if (dateStr === todayStr) return "היום · " + nice;
+    if (dateStr === tomorrowStr) return "מחר · " + nice;
+    return nice;
+  }
+
+  function render() {
+    if (!data) return;
+    var now = nowInIsrael();
+    var nowAbs = dayOrdinal(now.date) * 1440 + now.minutes;
+    var flat = flatten(data.days);
+
+    var current = null, next = null;
+    for (var i = 0; i < flat.length; i++) {
+      if (flat[i].startAbs <= nowAbs && nowAbs < flat[i].endAbs) {
+        current = flat[i];
+        next = flat[i + 1] || null;
+        break;
+      }
+      if (flat[i].startAbs > nowAbs) { next = flat[i]; break; }
+    }
+
+    var updated = "";
+    if (data.updated_at) {
+      updated = "עודכן: " + new Intl.DateTimeFormat("he-IL", {
+        timeZone: "Asia/Jerusalem", day: "numeric", month: "numeric",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).format(new Date(data.updated_at));
+    }
+
+    var html = "";
+    html += '<div class="hc5-head">';
+    if (data.logo) html += '<img src="' + esc(data.logo) + '" alt="">';
+    html += '<div><div class="hc5-title">' + esc(data.channel || "Cinema 5") +
+      "</div>" +
+      '<div class="hc5-sub">ערוץ ' + esc(data.number || 21) +
+      (updated ? " · " + esc(updated) : "") + "</div></div></div>";
+
+    if (current) {
+      var pct = Math.min(100, Math.max(0,
+        (nowAbs - current.startAbs) / (current.endAbs - current.startAbs) * 100));
+      html += '<div class="hc5-now"><div class="hc5-label">עכשיו משודר</div>' +
+        '<div class="hc5-now-title">' + esc(current.title) + "</div>" +
+        '<div class="hc5-times">' + esc(current.start) +
+        (current.end ? "–" + esc(current.end) : "") + "</div>" +
+        '<div class="hc5-bar"><div class="hc5-bar-fill" style="width:' +
+        pct.toFixed(1) + '%"></div></div></div>';
+    }
+    if (next) {
+      html += '<div class="hc5-next"><span class="hc5-label">הבא בתור:</span> ' +
+        "<b>" + esc(next.title) + "</b> · " + esc(next.start) + "</div>";
+    }
+    if (!current && !next) {
+      html += '<div class="hc5-next">הלוח מתעדכן, חזור בעוד כמה דקות.</div>';
+    }
+
+    (data.days || []).forEach(function (day) {
+      html += "<h3>" + esc(dateLabel(day.date, now.date)) + "</h3><ul>";
+      (day.programmes || []).forEach(function (prog) {
+        var isCurrent = current && current.date === day.date &&
+          current.start === prog.start && current.title === prog.title;
+        html += '<li' + (isCurrent ? ' class="hc5-current"' : "") + ">" +
+          '<span class="hc5-t">' + esc(prog.start) +
+          (prog.end ? "–" + esc(prog.end) : "") + "</span>" +
+          "<span>" + esc(prog.title) + "</span></li>";
+      });
+      html += "</ul>";
+    });
+
+    root.innerHTML = html;
+  }
+
+  function load() {
+    // פרמטר זמן כדי לעקוף מטמון של GitHub ולקבל תמיד את הגרסה האחרונה
+    fetch(DATA_URL + "?t=" + Date.now())
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (json) { data = json; render(); })
+      .catch(function () {
+        if (!data) {
+          root.innerHTML = '<div class="hc5-error">' +
+            "לא הצלחנו לטעון את לוח השידורים כרגע. נסה לרענן את הדף." +
+            "</div>";
+        }
+      });
+  }
+
+  load();
+  setInterval(load, 30 * 60 * 1000);   // משיכה מחדש כל 30 דקות
+  setInterval(render, 60 * 1000);      // עדכון "עכשיו משודר" כל דקה
+})();
+</script>
