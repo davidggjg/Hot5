@@ -1,9 +1,11 @@
 name: עדכון לוח Cinema 5
 
+# רץ כל 6 שעות, עם ריצה ב-00:10 שעון ישראל (01:10 בשעון קיץ),
+# כדי שהלוח של היום החדש יימשך מיד אחרי חצות.
 on:
   schedule:
-    - cron: "10 */6 * * *"
-  workflow_dispatch: {}
+    - cron: "10 4,10,16,22 * * *"
+  workflow_dispatch: {} # הרצה ידנית מהלשונית Actions
 
 permissions:
   contents: write
