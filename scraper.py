@@ -478,6 +478,24 @@ def _write_json(path: Path, payload: dict) -> None:
     tmp_path.replace(path)
 
 
+def _load_existing_hot_days(today, tomorrow):
+    """הלוח הרשמי שכבר בריפו (נדחף מבחוץ), אם הוא עדיין מכסה היום ומחר.
+
+    בלי זה, ריצת Actions של 06:10/12:10/18:10 — שבה HOT חסום — דורסת את
+    הקובץ הראשי בלוח epg.today של יום אחד, ומחר נעלם מהאתר עד הלילה.
+    """
+    try:
+        existing = json.loads(HOT_OUTPUT_PATH.read_text(encoding="utf-8"))
+        days = existing["days"]
+        dates = {d["date"] for d in days}
+        if today.isoformat() in dates and tomorrow.isoformat() in dates:
+            return [d for d in days
+                    if d["date"] in (today.isoformat(), tomorrow.isoformat())]
+    except Exception:  # noqa: BLE001 - קובץ חסר/פגום = אין לוח קיים
+        pass
+    return None
+
+
 def _source_status(days, error) -> dict:
     if days:
         return {
@@ -538,13 +556,20 @@ def main() -> int:
         print(f"נשמר {EPG_OUTPUT_PATH.name}: {len(epg_days)} ימים, "
               f"{sum(len(d['programmes']) for d in epg_days)} תוכניות")
 
-    # הקובץ הראשי: מעדיף HOT (לוח גדול יותר), אחרת epg.today
+    # הקובץ הראשי: מעדיף HOT (לוח גדול יותר). אם HOT חסום בריצה הזו אבל
+    # הלוח הרשמי מהלילה עדיין מכסה היום ומחר, שומרים אותו כראשי במקום
+    # לדרוס אותו בלוח epg.today של יום אחד בלבד.
+    existing_hot_days = None if hot_days else _load_existing_hot_days(today, tomorrow)
     if hot_days:
         payload = _build_payload("hot.net.il", hot_days, now)
+    elif existing_hot_days:
+        payload = _build_payload("hot.net.il", existing_hot_days, now)
+        print("HOT חסום בריצה הזו; הקובץ הראשי נשאר הלוח הרשמי הקיים "
+              "(היום ומחר), ו-epg.today נשמר כגיבוי נפרד.")
     else:
         payload = _build_payload("epg.today", epg_days, now)
     payload["sources"] = {
-        "hot": _source_status(hot_days, hot_error),
+        "hot": _source_status(hot_days or existing_hot_days, hot_error),
         "epg_today": _source_status(epg_days, epg_error),
     }
     payload["hot_error"] = hot_error
