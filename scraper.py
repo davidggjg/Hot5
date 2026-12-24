@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-מושך את לוח השידורים של HOT cinema 5 (ערוץ 21) ושומר אותו ל-cinema5.json.
+מושך את לוח השידורים של HOT cinema 5 (ערוץ 21) משני מקורות במקביל
+ושומר כל מקור לקובץ נפרד, כדי לנסות לתפוס גם את הלוח הרשמי של HOT
+(שנותן לוח גדול יותר: היום + מחר) וגם את epg.today (היום בלבד).
 
-מקור ראשי: לוח השידורים הרשמי של HOT (היום + מחר, אם מעבר היום ב-UI מצליח).
-מקור גיבוי: epg.today (היום בלבד) — למקרה ש-HOT חוסם את ה-IP של GitHub Actions.
+פלטים:
+- cinema5-hot.json      — הלוח הרשמי של HOT (אם הצליח).
+- cinema5-epgtoday.json — הלוח של epg.today (אם הצליח).
+- cinema5.json          — הקובץ הראשי שהאתר מושך: מעדיף HOT אם הצליח,
+                          אחרת epg.today. כולל שדה "sources" עם סטטוס
+                          כל מקור ושדה "hot_error" עם שגיאת HOT אם נכשל.
+
+HOT מנוסה פעמיים: דסקטופ, ואם נכשל — מובייל (Android Chrome, viewport קטן).
 
 הדפים נטענים ב-JavaScript, לכן משתמשים ב-Playwright (Chromium headless).
 החילוץ עובד על טקסט (innerText/textContent) ורג'קס של שעות, לא על סלקטורים
 שבירים, כדי לשרוד שינויים קטנים במבנה הדף.
 
-אם שני המקורות נכשלו, או נמצאו פחות מ-5 תוכניות ליום, הסקריפט יוצא עם
-שגיאה ולא דורס cinema5.json קיים תקין.
+אם מקור נכשל, קובץ המקור הקיים שלו לא נדרס. אם שני המקורות נכשלו,
+או נמצאו פחות מ-5 תוכניות ליום, הסקריפט יוצא עם שגיאה ולא דורס כלום.
 
 בנוסף, הסקריפט רושם ללוג שורות [network] עם בקשות הרשת הרלוונטיות
 (api/json/epg/tv/guide) של שני הדפים, כדי לזהות מהלוג של GitHub Actions
@@ -37,6 +45,17 @@ HOT_GUIDE_URL = "https://www.hot.net.il/heb/tv/tvguide/"
 EPG_TODAY_URL = "https://www.epg.today/tv?country=ilhot&cat=&gl=he&q=Cinema+5&view=grid"
 
 OUTPUT_PATH = Path(__file__).resolve().parent / "cinema5.json"
+HOT_OUTPUT_PATH = Path(__file__).resolve().parent / "cinema5-hot.json"
+EPG_OUTPUT_PATH = Path(__file__).resolve().parent / "cinema5-epgtoday.json"
+
+DESKTOP_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+MOBILE_UA = (
+    "Mozilla/5.0 (Linux; Android 14; SM-S928B) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+)
 DEBUG_PATH = Path(__file__).resolve().parent / "debug_api.json"
 MIN_PROGRAMMES = 5
 
@@ -259,15 +278,13 @@ class NetworkLogger:
                 return
 
 
-def _open_page(browser, url: str, logger: NetworkLogger | None = None):
+def _open_page(browser, url: str, logger: NetworkLogger | None = None,
+               user_agent: str | None = None, viewport: dict | None = None):
     context = browser.new_context(
         locale="he-IL",
         timezone_id="Asia/Jerusalem",
-        viewport={"width": 1920, "height": 1200},
-        user_agent=(
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-        ),
+        viewport=viewport or {"width": 1920, "height": 1200},
+        user_agent=user_agent or DESKTOP_UA,
     )
     page = context.new_page()
     if logger is not None:
@@ -279,6 +296,25 @@ def _open_page(browser, url: str, logger: NetworkLogger | None = None):
         pass  # יש דפים שלא מגיעים ל-networkidle; ממשיכים עם המתנה קבועה
     page.wait_for_timeout(4_000)
     return context, page
+
+
+def _page_diagnostics(page) -> str:
+    """אבחון לכשל: URL סופי, כותרת דף ותחילת טקסט הדף (עד 300 תווים)."""
+    try:
+        url = page.url
+    except Exception:  # noqa: BLE001
+        url = "?"
+    try:
+        title = page.title()
+    except Exception:  # noqa: BLE001
+        title = "?"
+    try:
+        text = page.evaluate(
+            "() => document.body ? document.body.innerText : ''") or ""
+    except Exception:  # noqa: BLE001
+        text = ""
+    text = re.sub(r"\s+", " ", text).strip()[:300]
+    return f"url={url} | title={title!r} | text={text!r}"
 
 
 def _extract_row(page) -> list[dict]:
@@ -326,10 +362,15 @@ def _click_tomorrow(page, tomorrow) -> bool:
     return bool(clicked)
 
 
-def scrape_hot(browser, today, tomorrow) -> list[dict]:
-    """מקור ראשי: HOT. מחזיר days (היום, ואולי מחר). זורק חריגה בכשל."""
-    logger = NetworkLogger("HOT")
-    context, page = _open_page(browser, HOT_GUIDE_URL, logger)
+def scrape_hot(browser, today, tomorrow, mobile: bool = False) -> list[dict]:
+    """HOT הרשמי. מחזיר days (היום, ואולי מחר). זורק חריגה עם אבחון בכשל."""
+    label = "HOT (מובייל)" if mobile else "HOT"
+    logger = NetworkLogger(label)
+    context, page = _open_page(
+        browser, HOT_GUIDE_URL, logger,
+        user_agent=MOBILE_UA if mobile else None,
+        viewport={"width": 412, "height": 915} if mobile else None,
+    )
     try:
         today_progs = _extract_row(page)
         logger.check([p["title"] for p in today_progs])
@@ -363,11 +404,27 @@ def scrape_hot(browser, today, tomorrow) -> list[dict]:
             print(f"HOT: חילוץ מחר נכשל ({exc}) — שומרים רק היום", file=sys.stderr)
 
         return days
-    except Exception:
+    except Exception as exc:
         logger.check()  # גם בכשל: אולי ה-API נראה בלוג/ב-debug_api.json
-        raise
+        raise RuntimeError(f"{exc} | {_page_diagnostics(page)}") from exc
     finally:
         context.close()
+
+
+def scrape_hot_with_retry(browser, today, tomorrow) -> list[dict]:
+    """HOT בדסקטופ, ואם נכשל — ניסיון שני כמובייל (ממשק שונה)."""
+    try:
+        return scrape_hot(browser, today, tomorrow)
+    except Exception as exc_desktop:  # noqa: BLE001
+        print(f"HOT דסקטופ נכשל: {exc_desktop}", file=sys.stderr)
+        print("HOT: מנסה שוב כמובייל...", file=sys.stderr)
+        try:
+            return scrape_hot(browser, today, tomorrow, mobile=True)
+        except Exception as exc_mobile:  # noqa: BLE001
+            raise RuntimeError(
+                f"שני הניסיונות נכשלו. מובייל: {exc_mobile} "
+                f"(דסקטופ: {exc_desktop})"
+            ) from exc_mobile
 
 
 def scrape_epg_today(browser, today) -> list[dict]:
@@ -402,6 +459,36 @@ def scrape_epg_today(browser, today) -> list[dict]:
         context.close()
 
 
+def _build_payload(source: str, days: list[dict], now) -> dict:
+    return {
+        "channel": CHANNEL_NAME,
+        "number": CHANNEL_NUMBER,
+        "logo": CHANNEL_LOGO,
+        "updated_at": now.isoformat(timespec="seconds"),
+        "source": source,
+        "days": days,
+    }
+
+
+def _write_json(path: Path, payload: dict) -> None:
+    tmp_path = path.with_suffix(".json.tmp")
+    tmp_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    tmp_path.replace(path)
+
+
+def _source_status(days, error) -> dict:
+    if days:
+        return {
+            "ok": True,
+            "days": len(days),
+            "programmes": sum(len(d["programmes"]) for d in days),
+            "error": None,
+        }
+    return {"ok": False, "days": 0, "programmes": 0, "error": error}
+
+
 def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
@@ -414,53 +501,59 @@ def main() -> int:
     today = now.date()
     tomorrow = today + timedelta(days=1)
 
-    days = None
-    source = None
-    errors = []
+    hot_days = None
+    hot_error = None
+    epg_days = None
+    epg_error = None
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
         try:
+            # תמיד מנסים את שני המקורות, כל אחד בנפרד
             try:
-                days = scrape_hot(browser, today, tomorrow)
-                source = "hot.net.il"
+                hot_days = scrape_hot_with_retry(browser, today, tomorrow)
             except Exception as exc:  # noqa: BLE001
-                errors.append(f"HOT נכשל: {exc}")
-                print(errors[-1], file=sys.stderr)
-                try:
-                    days = scrape_epg_today(browser, today)
-                    source = "epg.today"
-                except Exception as exc2:  # noqa: BLE001
-                    errors.append(f"epg.today נכשל: {exc2}")
-                    print(errors[-1], file=sys.stderr)
+                hot_error = str(exc)
+                print(f"HOT נכשל: {hot_error}", file=sys.stderr)
+            try:
+                epg_days = scrape_epg_today(browser, today)
+            except Exception as exc:  # noqa: BLE001
+                epg_error = str(exc)
+                print(f"epg.today נכשל: {epg_error}", file=sys.stderr)
         finally:
             browser.close()
 
-    if not days or len(days[0]["programmes"]) < MIN_PROGRAMMES:
-        print("שגיאה: שני המקורות נכשלו. cinema5.json הקיים לא נדרס.",
+    if not hot_days and not epg_days:
+        print("שגיאה: שני המקורות נכשלו. שום קובץ קיים לא נדרס.",
               file=sys.stderr)
-        for err in errors:
-            print(" -", err, file=sys.stderr)
         return 1
 
-    payload = {
-        "channel": CHANNEL_NAME,
-        "number": CHANNEL_NUMBER,
-        "logo": CHANNEL_LOGO,
-        "updated_at": now.isoformat(timespec="seconds"),
-        "source": source,
-        "days": days,
+    # קובץ נפרד לכל מקור שהצליח; כשל לא דורס קובץ מקור קיים
+    if hot_days:
+        _write_json(HOT_OUTPUT_PATH, _build_payload("hot.net.il", hot_days, now))
+        print(f"נשמר {HOT_OUTPUT_PATH.name}: {len(hot_days)} ימים, "
+              f"{sum(len(d['programmes']) for d in hot_days)} תוכניות")
+    if epg_days:
+        _write_json(EPG_OUTPUT_PATH, _build_payload("epg.today", epg_days, now))
+        print(f"נשמר {EPG_OUTPUT_PATH.name}: {len(epg_days)} ימים, "
+              f"{sum(len(d['programmes']) for d in epg_days)} תוכניות")
+
+    # הקובץ הראשי: מעדיף HOT (לוח גדול יותר), אחרת epg.today
+    if hot_days:
+        payload = _build_payload("hot.net.il", hot_days, now)
+    else:
+        payload = _build_payload("epg.today", epg_days, now)
+    payload["sources"] = {
+        "hot": _source_status(hot_days, hot_error),
+        "epg_today": _source_status(epg_days, epg_error),
     }
+    payload["hot_error"] = hot_error
+    _write_json(OUTPUT_PATH, payload)
 
-    tmp_path = OUTPUT_PATH.with_suffix(".json.tmp")
-    tmp_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    tmp_path.replace(OUTPUT_PATH)
-
-    total = sum(len(d["programmes"]) for d in days)
-    print(f"נשמר {OUTPUT_PATH.name}: מקור {source}, {len(days)} ימים, "
-          f"{total} תוכניות, עודכן {payload['updated_at']}")
+    total = sum(len(d["programmes"]) for d in payload["days"])
+    print(f"נשמר {OUTPUT_PATH.name}: מקור {payload['source']}, "
+          f"{len(payload['days'])} ימים, {total} תוכניות, "
+          f"עודכן {payload['updated_at']}")
     return 0
 
 
