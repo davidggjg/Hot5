@@ -127,6 +127,11 @@ def extract_programmes(text: str) -> list[dict]:
             continue
         deduped.append(prog)
 
+    # תוכנית ראשונה שמתחילה אחרי השנייה היא שארית מאתמול (למשל סרט של
+    # 22:00 אתמול שממשיך לתוך הלילה ומופיע בתחילת שורת היום ב-epg.today)
+    while len(deduped) > 1 and deduped[0]["start"] > deduped[1]["start"]:
+        deduped.pop(0)
+
     # end = תחילת התוכנית הבאה, אם לא נמצא טווח מפורש
     for idx, prog in enumerate(deduped):
         if not prog["end"] and idx + 1 < len(deduped):
