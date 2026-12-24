@@ -2,17 +2,12 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-24T17:37:06+02:00",
-  "source": "epg.today",
+  "updated_at": "2026-12-24T17:39:06+02:00",
+  "source": "hot.net.il",
   "days": [
     {
       "date": "2026-12-24",
       "programmes": [
-        {
-          "start": "00:24",
-          "end": "02:40",
-          "title": "הכישרון של מר ריפלי - מאט דיימון"
-        },
         {
           "start": "02:40",
           "end": "04:20",
@@ -26,17 +21,17 @@
         {
           "start": "05:05",
           "end": "08:17",
-          "title": "רשימת שינדלר - ליאם ניסן"
+          "title": "רשימת שינדלר"
         },
         {
           "start": "08:17",
           "end": "10:23",
-          "title": "פארק היורה - סם ניל"
+          "title": "פארק היורה"
         },
         {
           "start": "10:23",
           "end": "12:08",
-          "title": "שדה החלומות - קווין קוסטנר"
+          "title": "שדה החלומות"
         },
         {
           "start": "12:08",
@@ -51,32 +46,97 @@
         {
           "start": "16:08",
           "end": "18:19",
-          "title": "ארין ברוקוביץ' - ג'וליה רוברטס"
+          "title": "ארין ברוקוביץ'"
         },
         {
           "start": "18:19",
           "end": "20:25",
-          "title": "דבר אחד אמיתי - מריל סטריפ"
+          "title": "דבר אחד אמיתי"
         },
         {
           "start": "20:25",
           "end": "22:00",
-          "title": "מעבר לשיא - סילבסטר סטאלון"
+          "title": "מעבר לשיא"
         },
         {
           "start": "22:00",
-          "end": null,
-          "title": "לב פראי - ניקולס קייג' - חדש בערוץ!"
+          "end": "00:03",
+          "title": "לב פראי"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "programmes": [
+        {
+          "start": "00:03",
+          "end": "02:20",
+          "title": "הרחק מכאן"
+        },
+        {
+          "start": "02:20",
+          "end": "04:03",
+          "title": "פשעים ועבירות קלות"
+        },
+        {
+          "start": "04:03",
+          "end": "06:36",
+          "title": "ניחוח אישה"
+        },
+        {
+          "start": "06:36",
+          "end": "07:07",
+          "title": "שידורינו יתחדשו בקרוב"
+        },
+        {
+          "start": "07:07",
+          "end": "09:24",
+          "title": "עידן התמימות"
+        },
+        {
+          "start": "09:24",
+          "end": "11:56",
+          "title": "קולד מאונטן"
+        },
+        {
+          "start": "11:56",
+          "end": "13:50",
+          "title": "עסק משפחתי"
+        },
+        {
+          "start": "13:50",
+          "end": "15:29",
+          "title": "בני וג'ון"
+        },
+        {
+          "start": "15:29",
+          "end": "17:40",
+          "title": "בשם האב"
+        },
+        {
+          "start": "17:40",
+          "end": "20:08",
+          "title": "עת להרוג"
+        },
+        {
+          "start": "20:08",
+          "end": "22:00",
+          "title": "תהפוכות הגורל"
+        },
+        {
+          "start": "22:00",
+          "end": "00:06",
+          "title": "האיש שבפנים"
         }
       ]
     }
   ],
   "sources": {
     "hot": {
-      "ok": false,
-      "days": 0,
-      "programmes": 0,
-      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+      "ok": true,
+      "days": 2,
+      "programmes": 23,
+      "error": null
     },
     "epg_today": {
       "ok": true,
@@ -84,6 +144,5 @@
       "programmes": 12,
       "error": null
     }
-  },
-  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+  }
 }
