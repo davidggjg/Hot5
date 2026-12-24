@@ -2,17 +2,12 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-24T17:15:19+02:00",
+  "updated_at": "2026-12-24T17:37:06+02:00",
   "source": "epg.today",
   "days": [
     {
       "date": "2026-12-24",
       "programmes": [
-        {
-          "start": "22:00",
-          "end": "00:24",
-          "title": "סליפרס - בראד פיט"
-        },
         {
           "start": "00:24",
           "end": "02:40",
@@ -75,5 +70,20 @@
         }
       ]
     }
-  ]
+  ],
+  "sources": {
+    "hot": {
+      "ok": false,
+      "days": 0,
+      "programmes": 0,
+      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+    },
+    "epg_today": {
+      "ok": true,
+      "days": 1,
+      "programmes": 12,
+      "error": null
+    }
+  },
+  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
 }
