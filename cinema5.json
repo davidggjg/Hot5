@@ -2,76 +2,16 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-24T23:15:38+02:00",
+  "updated_at": "2026-12-25T01:12:48+02:00",
   "source": "hot.net.il",
   "days": [
-    {
-      "date": "2026-12-24",
-      "programmes": [
-        {
-          "start": "02:40",
-          "end": "04:20",
-          "title": "גוף ההוכחות"
-        },
-        {
-          "start": "04:20",
-          "end": "05:05",
-          "title": "שידורינו יתחדשו בקרוב"
-        },
-        {
-          "start": "05:05",
-          "end": "08:17",
-          "title": "רשימת שינדלר"
-        },
-        {
-          "start": "08:17",
-          "end": "10:23",
-          "title": "פארק היורה"
-        },
-        {
-          "start": "10:23",
-          "end": "12:08",
-          "title": "שדה החלומות"
-        },
-        {
-          "start": "12:08",
-          "end": "14:00",
-          "title": "יופי מסוכן"
-        },
-        {
-          "start": "14:00",
-          "end": "16:08",
-          "title": "גורילות בערפל"
-        },
-        {
-          "start": "16:08",
-          "end": "18:19",
-          "title": "ארין ברוקוביץ'"
-        },
-        {
-          "start": "18:19",
-          "end": "20:25",
-          "title": "דבר אחד אמיתי"
-        },
-        {
-          "start": "20:25",
-          "end": "22:00",
-          "title": "מעבר לשיא"
-        },
-        {
-          "start": "22:00",
-          "end": "00:03",
-          "title": "לב פראי"
-        }
-      ]
-    },
     {
       "date": "2026-12-25",
       "programmes": [
         {
-          "start": "00:03",
+          "start": "00:00",
           "end": "02:20",
-          "title": "הרחק מכאן"
+          "title": "אין שידורים"
         },
         {
           "start": "02:20",
@@ -129,21 +69,95 @@
           "title": "האיש שבפנים"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "programmes": [
+        {
+          "start": "00:06",
+          "end": "01:53",
+          "title": "משולש פראי"
+        },
+        {
+          "start": "01:53",
+          "end": "03:42",
+          "title": "לעזוב את לאס וגאס"
+        },
+        {
+          "start": "03:42",
+          "end": "05:41",
+          "title": "בירדי"
+        },
+        {
+          "start": "05:41",
+          "end": "06:17",
+          "title": "שידורינו יתחדשו בקרוב"
+        },
+        {
+          "start": "06:17",
+          "end": "08:24",
+          "title": "דבר אחד אמיתי"
+        },
+        {
+          "start": "08:24",
+          "end": "10:47",
+          "title": "דיוקנה של גברת"
+        },
+        {
+          "start": "10:47",
+          "end": "12:21",
+          "title": "מעבר לשיא"
+        },
+        {
+          "start": "12:21",
+          "end": "14:06",
+          "title": "אבי הכלה"
+        },
+        {
+          "start": "14:06",
+          "end": "16:03",
+          "title": "משחקים פטריוטיים"
+        },
+        {
+          "start": "16:03",
+          "end": "17:50",
+          "title": "תעלומת רצח במנהטן"
+        },
+        {
+          "start": "17:50",
+          "end": "20:03",
+          "title": "איש הגשם"
+        },
+        {
+          "start": "20:03",
+          "end": "22:00",
+          "title": "המעריץ"
+        },
+        {
+          "start": "22:00",
+          "end": "23:46",
+          "title": "ביג"
+        },
+        {
+          "start": "23:46",
+          "end": "01:52",
+          "title": "פסגת הפחד"
+        }
+      ]
     }
   ],
   "sources": {
     "hot": {
       "ok": true,
       "days": 2,
-      "programmes": 23,
+      "programmes": 26,
       "error": null
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 12,
+      "programmes": 0,
       "error": null
     }
-  },
-  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+  }
 }
