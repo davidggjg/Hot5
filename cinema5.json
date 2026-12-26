@@ -2,7 +2,7 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-26T01:11:56+02:00",
+  "updated_at": "2026-12-26T04:26:30+02:00",
   "source": "hot.net.il",
   "days": [
     {
@@ -156,8 +156,9 @@
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 0,
+      "programmes": 14,
       "error": null
     }
-  }
+  },
+  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
 }
