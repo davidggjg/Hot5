@@ -2,8 +2,8 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-27T03:26:08+02:00",
-  "source": "epg.today",
+  "updated_at": "2026-12-27T01:11:12+02:00",
+  "source": "hot.net.il",
   "days": [
     {
       "date": "2026-12-27",
@@ -11,12 +11,12 @@
         {
           "start": "01:52",
           "end": "03:55",
-          "title": "לב פראי - ניקולס קייג' - חדש בערוץ!"
+          "title": "לב פראי"
         },
         {
           "start": "03:55",
           "end": "05:35",
-          "title": "שכנים (1989) - טום הנקס"
+          "title": "שכנים (1989)"
         },
         {
           "start": "05:35",
@@ -31,7 +31,7 @@
         {
           "start": "07:58",
           "end": "09:48",
-          "title": "דוקטור נו - שון קונרי"
+          "title": "דוקטור נו"
         },
         {
           "start": "09:48",
@@ -41,7 +41,7 @@
         {
           "start": "11:43",
           "end": "13:33",
-          "title": "גולדפינגר - שון קונרי"
+          "title": "גולדפינגר"
         },
         {
           "start": "13:33",
@@ -51,12 +51,12 @@
         {
           "start": "15:42",
           "end": "17:39",
-          "title": "אתה חי רק פעמיים - שון קונרי"
+          "title": "אתה חי רק פעמיים"
         },
         {
           "start": "17:39",
           "end": "20:00",
-          "title": "בשרות הוד מלכותה - ג'ורג' לייזנבי"
+          "title": "בשרות הוד מלכותה"
         },
         {
           "start": "20:00",
@@ -70,25 +70,89 @@
         },
         {
           "start": "23:59",
-          "end": null,
-          "title": "האיש בעל אקדח הזהב - רוג'ר מור"
+          "end": "02:02",
+          "title": "האיש בעל אקדח הזהב"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "programmes": [
+        {
+          "start": "02:02",
+          "end": "04:06",
+          "title": "המרגלת שאהבה אותי"
+        },
+        {
+          "start": "04:06",
+          "end": "06:10",
+          "title": "מונרייקר"
+        },
+        {
+          "start": "06:10",
+          "end": "06:47",
+          "title": "שידורינו יתחדשו בקרוב"
+        },
+        {
+          "start": "06:47",
+          "end": "08:55",
+          "title": "לעינייך בלבד"
+        },
+        {
+          "start": "08:55",
+          "end": "11:08",
+          "title": "לעולם אל תאמר לא"
+        },
+        {
+          "start": "11:08",
+          "end": "13:18",
+          "title": "אוקטופוסי"
+        },
+        {
+          "start": "13:18",
+          "end": "15:28",
+          "title": "רצח בעיניים"
+        },
+        {
+          "start": "15:28",
+          "end": "17:38",
+          "title": "באזור המסוכן"
+        },
+        {
+          "start": "17:38",
+          "end": "19:50",
+          "title": "רישיון להרוג"
+        },
+        {
+          "start": "19:50",
+          "end": "22:00",
+          "title": "גולדן איי"
+        },
+        {
+          "start": "22:00",
+          "end": "23:57",
+          "title": "מחר לנצח"
+        },
+        {
+          "start": "23:57",
+          "end": "02:03",
+          "title": "העולם אינו מספיק"
         }
       ]
     }
   ],
   "sources": {
     "hot": {
-      "ok": false,
-      "days": 0,
-      "programmes": 0,
-      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+      "ok": true,
+      "days": 2,
+      "programmes": 25,
+      "error": null
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 13,
+      "programmes": 0,
       "error": null
     }
-  },
-  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+  }
 }
