@@ -2,91 +2,21 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-26T22:05:15+02:00",
-  "source": "hot.net.il",
+  "updated_at": "2026-12-27T03:26:08+02:00",
+  "source": "epg.today",
   "days": [
-    {
-      "date": "2026-12-26",
-      "programmes": [
-        {
-          "start": "00:00",
-          "end": "03:42",
-          "title": "אין שידורים"
-        },
-        {
-          "start": "03:42",
-          "end": "05:41",
-          "title": "בירדי"
-        },
-        {
-          "start": "05:41",
-          "end": "06:17",
-          "title": "שידורינו יתחדשו בקרוב"
-        },
-        {
-          "start": "06:17",
-          "end": "08:24",
-          "title": "דבר אחד אמיתי"
-        },
-        {
-          "start": "08:24",
-          "end": "10:47",
-          "title": "דיוקנה של גברת"
-        },
-        {
-          "start": "10:47",
-          "end": "12:21",
-          "title": "מעבר לשיא"
-        },
-        {
-          "start": "12:21",
-          "end": "14:06",
-          "title": "אבי הכלה"
-        },
-        {
-          "start": "14:06",
-          "end": "16:03",
-          "title": "משחקים פטריוטיים"
-        },
-        {
-          "start": "16:03",
-          "end": "17:50",
-          "title": "תעלומת רצח במנהטן"
-        },
-        {
-          "start": "17:50",
-          "end": "20:03",
-          "title": "איש הגשם"
-        },
-        {
-          "start": "20:03",
-          "end": "22:00",
-          "title": "המעריץ"
-        },
-        {
-          "start": "22:00",
-          "end": "23:46",
-          "title": "ביג"
-        },
-        {
-          "start": "23:46",
-          "end": "01:52",
-          "title": "פסגת הפחד"
-        }
-      ]
-    },
     {
       "date": "2026-12-27",
       "programmes": [
         {
           "start": "01:52",
           "end": "03:55",
-          "title": "לב פראי"
+          "title": "לב פראי - ניקולס קייג' - חדש בערוץ!"
         },
         {
           "start": "03:55",
           "end": "05:35",
-          "title": "שכנים (1989)"
+          "title": "שכנים (1989) - טום הנקס"
         },
         {
           "start": "05:35",
@@ -101,7 +31,7 @@
         {
           "start": "07:58",
           "end": "09:48",
-          "title": "דוקטור נו"
+          "title": "דוקטור נו - שון קונרי"
         },
         {
           "start": "09:48",
@@ -111,7 +41,7 @@
         {
           "start": "11:43",
           "end": "13:33",
-          "title": "גולדפינגר"
+          "title": "גולדפינגר - שון קונרי"
         },
         {
           "start": "13:33",
@@ -121,12 +51,12 @@
         {
           "start": "15:42",
           "end": "17:39",
-          "title": "אתה חי רק פעמיים"
+          "title": "אתה חי רק פעמיים - שון קונרי"
         },
         {
           "start": "17:39",
           "end": "20:00",
-          "title": "בשרות הוד מלכותה"
+          "title": "בשרות הוד מלכותה - ג'ורג' לייזנבי"
         },
         {
           "start": "20:00",
@@ -140,23 +70,23 @@
         },
         {
           "start": "23:59",
-          "end": "02:02",
-          "title": "האיש בעל אקדח הזהב"
+          "end": null,
+          "title": "האיש בעל אקדח הזהב - רוג'ר מור"
         }
       ]
     }
   ],
   "sources": {
     "hot": {
-      "ok": true,
-      "days": 2,
-      "programmes": 26,
-      "error": null
+      "ok": false,
+      "days": 0,
+      "programmes": 0,
+      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 14,
+      "programmes": 13,
       "error": null
     }
   },
