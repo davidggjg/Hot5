@@ -2,8 +2,8 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-28T14:58:08+02:00",
-  "source": "epg.today",
+  "updated_at": "2026-12-28T01:05:07+02:00",
+  "source": "hot.net.il",
   "days": [
     {
       "date": "2026-12-28",
@@ -36,7 +36,7 @@
         {
           "start": "11:08",
           "end": "13:18",
-          "title": "אוקטופוסי - רוג'ר מור"
+          "title": "אוקטופוסי"
         },
         {
           "start": "13:18",
@@ -56,7 +56,7 @@
         {
           "start": "19:50",
           "end": "22:00",
-          "title": "גולדן איי - פירס ברוסנן"
+          "title": "גולדן איי"
         },
         {
           "start": "22:00",
@@ -65,25 +65,84 @@
         },
         {
           "start": "23:57",
-          "end": null,
+          "end": "02:03",
           "title": "העולם אינו מספיק"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "programmes": [
+        {
+          "start": "02:03",
+          "end": "04:13",
+          "title": "למות ביום אחר"
+        },
+        {
+          "start": "04:13",
+          "end": "04:46",
+          "title": "שידורינו יתחדשו בקרוב"
+        },
+        {
+          "start": "04:46",
+          "end": "07:09",
+          "title": "קזינו רויאל"
+        },
+        {
+          "start": "07:09",
+          "end": "08:55",
+          "title": "קוואנטום של נחמה"
+        },
+        {
+          "start": "08:55",
+          "end": "11:17",
+          "title": "סקייפול"
+        },
+        {
+          "start": "11:17",
+          "end": "13:44",
+          "title": "ספקטר"
+        },
+        {
+          "start": "13:44",
+          "end": "16:25",
+          "title": "לא זמן למות"
+        },
+        {
+          "start": "16:25",
+          "end": "18:15",
+          "title": "דוקטור נו"
+        },
+        {
+          "start": "18:15",
+          "end": "20:10",
+          "title": "מרוסיה באהבה"
+        },
+        {
+          "start": "20:10",
+          "end": "22:00",
+          "title": "גולדפינגר"
+        },
+        {
+          "start": "22:00",
+          "end": "00:08",
+          "title": "כדור הרעם"
         }
       ]
     }
   ],
   "sources": {
     "hot": {
-      "ok": false,
-      "days": 0,
-      "programmes": 0,
-      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+      "ok": true,
+      "days": 2,
+      "programmes": 23,
+      "error": null
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 12,
+      "programmes": 0,
       "error": null
     }
-  },
-  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+  }
 }
