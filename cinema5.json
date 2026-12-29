@@ -2,69 +2,9 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-29T14:21:43+02:00",
-  "source": "hot.net.il",
+  "updated_at": "2026-12-30T00:11:27+02:00",
+  "source": "epg.today",
   "days": [
-    {
-      "date": "2026-12-29",
-      "programmes": [
-        {
-          "start": "02:03",
-          "end": "04:13",
-          "title": "למות ביום אחר"
-        },
-        {
-          "start": "04:13",
-          "end": "04:46",
-          "title": "שידורינו יתחדשו בקרוב"
-        },
-        {
-          "start": "04:46",
-          "end": "07:09",
-          "title": "קזינו רויאל - דניאל קרייג"
-        },
-        {
-          "start": "07:09",
-          "end": "08:55",
-          "title": "קוואנטום של נחמה - דניאל קרייג"
-        },
-        {
-          "start": "08:55",
-          "end": "11:17",
-          "title": "סקייפול - דניאל קרייג"
-        },
-        {
-          "start": "11:17",
-          "end": "13:44",
-          "title": "ספקטר - דניאל קרייג"
-        },
-        {
-          "start": "13:44",
-          "end": "16:25",
-          "title": "לא זמן למות - דניאל קרייג"
-        },
-        {
-          "start": "16:25",
-          "end": "18:15",
-          "title": "דוקטור נו - שון קונרי"
-        },
-        {
-          "start": "18:15",
-          "end": "20:10",
-          "title": "מרוסיה באהבה"
-        },
-        {
-          "start": "20:10",
-          "end": "22:00",
-          "title": "גולדפינגר - שון קונרי"
-        },
-        {
-          "start": "22:00",
-          "end": "00:08",
-          "title": "כדור הרעם"
-        }
-      ]
-    },
     {
       "date": "2026-12-30",
       "programmes": [
@@ -125,7 +65,7 @@
         },
         {
           "start": "22:00",
-          "end": "00:08",
+          "end": null,
           "title": "רצח בעיניים"
         }
       ]
@@ -133,15 +73,15 @@
   ],
   "sources": {
     "hot": {
-      "ok": true,
-      "days": 2,
-      "programmes": 23,
-      "error": null
+      "ok": false,
+      "days": 0,
+      "programmes": 0,
+      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 11,
+      "programmes": 12,
       "error": null
     }
   },
