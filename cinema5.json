@@ -2,17 +2,12 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-30T00:11:27+02:00",
-  "source": "epg.today",
+  "updated_at": "2026-12-30T12:42:32+02:00",
+  "source": "hot.net.il",
   "days": [
     {
       "date": "2026-12-30",
       "programmes": [
-        {
-          "start": "00:08",
-          "end": "02:03",
-          "title": "אתה חי רק פעמיים - שון קונרי"
-        },
         {
           "start": "02:03",
           "end": "04:22",
@@ -25,18 +20,18 @@
         },
         {
           "start": "05:13",
-          "end": "07:13",
+          "end": "07:17",
           "title": "יהלומים לנצח"
         },
         {
-          "start": "07:13",
-          "end": "09:14",
+          "start": "07:17",
+          "end": "09:22",
           "title": "חיה ותן למות"
         },
         {
-          "start": "09:14",
+          "start": "09:22",
           "end": "11:19",
-          "title": "האיש בעל אקדח הזהב - רוג'ר מור"
+          "title": "האיש בעל אקדח הזהב"
         },
         {
           "start": "11:19",
@@ -65,25 +60,89 @@
         },
         {
           "start": "22:00",
-          "end": null,
+          "end": "00:08",
           "title": "רצח בעיניים"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "programmes": [
+        {
+          "start": "00:08",
+          "end": "02:17",
+          "title": "באזור המסוכן"
+        },
+        {
+          "start": "02:17",
+          "end": "04:20",
+          "title": "רישיון להרוג"
+        },
+        {
+          "start": "04:20",
+          "end": "05:15",
+          "title": "שידורינו יתחדשו בקרוב"
+        },
+        {
+          "start": "05:15",
+          "end": "07:14",
+          "title": "גולדן איי"
+        },
+        {
+          "start": "07:14",
+          "end": "09:28",
+          "title": "מחר לנצח"
+        },
+        {
+          "start": "09:28",
+          "end": "11:39",
+          "title": "העולם אינו מספיק"
+        },
+        {
+          "start": "11:39",
+          "end": "13:50",
+          "title": "למות ביום אחר"
+        },
+        {
+          "start": "13:50",
+          "end": "15:55",
+          "title": "קזינו רויאל"
+        },
+        {
+          "start": "15:55",
+          "end": "17:52",
+          "title": "קוונטום של נחמה"
+        },
+        {
+          "start": "17:52",
+          "end": "19:57",
+          "title": "סקייפול"
+        },
+        {
+          "start": "19:57",
+          "end": "22:00",
+          "title": "ספקטר"
+        },
+        {
+          "start": "22:00",
+          "end": "00:39",
+          "title": "לא זמן למות"
         }
       ]
     }
   ],
   "sources": {
     "hot": {
-      "ok": false,
-      "days": 0,
-      "programmes": 0,
-      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+      "ok": true,
+      "days": 2,
+      "programmes": 23,
+      "error": null
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 12,
+      "programmes": 0,
       "error": null
     }
-  },
-  "hot_error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
+  }
 }
