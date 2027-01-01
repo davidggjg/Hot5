@@ -2,82 +2,12 @@
   "channel": "Cinema 5 - קולנוע בלתי נשכח",
   "number": 21,
   "logo": "https://www.hot.net.il/heb/PortalImages/TVGuide/ChannelLogo/787_xxxhdpi.png",
-  "updated_at": "2026-12-31T23:50:35+02:00",
-  "source": "hot.net.il",
+  "updated_at": "2027-01-01T04:40:28+02:00",
+  "source": "epg.today",
   "days": [
-    {
-      "date": "2026-12-31",
-      "programmes": [
-        {
-          "start": "00:00",
-          "end": "02:17",
-          "title": "אין שידורים"
-        },
-        {
-          "start": "02:17",
-          "end": "04:28",
-          "title": "רישיון להרוג"
-        },
-        {
-          "start": "04:28",
-          "end": "04:34",
-          "title": "שידורינו יתחדשו בקרוב"
-        },
-        {
-          "start": "04:34",
-          "end": "06:44",
-          "title": "גולדן איי - פירס ברוסנן"
-        },
-        {
-          "start": "06:44",
-          "end": "08:43",
-          "title": "מחר לנצח"
-        },
-        {
-          "start": "08:43",
-          "end": "10:50",
-          "title": "העולם אינו מספיק"
-        },
-        {
-          "start": "10:50",
-          "end": "13:02",
-          "title": "למות ביום אחר"
-        },
-        {
-          "start": "13:02",
-          "end": "15:25",
-          "title": "קזינו רויאל - דניאל קרייג"
-        },
-        {
-          "start": "15:25",
-          "end": "17:11",
-          "title": "קוואנטום של נחמה - דניאל קרייג"
-        },
-        {
-          "start": "17:11",
-          "end": "19:33",
-          "title": "סקייפול - דניאל קרייג"
-        },
-        {
-          "start": "19:33",
-          "end": "22:00",
-          "title": "ספקטר - דניאל קרייג"
-        },
-        {
-          "start": "22:00",
-          "end": "00:39",
-          "title": "לא זמן למות - דניאל קרייג"
-        }
-      ]
-    },
     {
       "date": "2027-01-01",
       "programmes": [
-        {
-          "start": "22:00",
-          "end": "00:39",
-          "title": "לא זמן למות - דניאל קרייג"
-        },
         {
           "start": "00:39",
           "end": "02:23",
@@ -145,7 +75,7 @@
         },
         {
           "start": "23:58",
-          "end": "01:50",
+          "end": null,
           "title": "נהג מונית"
         }
       ]
@@ -153,15 +83,15 @@
   ],
   "sources": {
     "hot": {
-      "ok": true,
-      "days": 2,
-      "programmes": 27,
-      "error": null
+      "ok": false,
+      "days": 0,
+      "programmes": 0,
+      "error": "שני הניסיונות נכשלו. מובייל: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n (דסקטופ: Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.hot.net.il/heb/tv/tvguide/\nCall log:\n  - navigating to \"https://www.hot.net.il/heb/tv/tvguide/\", waiting until \"domcontentloaded\"\n)"
     },
     "epg_today": {
       "ok": true,
       "days": 1,
-      "programmes": 12,
+      "programmes": 14,
       "error": null
     }
   },
